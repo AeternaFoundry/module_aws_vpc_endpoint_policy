@@ -6,12 +6,19 @@ Required:
 Optional:
     - policy
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
     vpc_endpoint_id = string
     policy          = optional(string)
     region          = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
